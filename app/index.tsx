@@ -1,15 +1,9 @@
-import { Text, View } from "react-native";
+import { useAuth } from "@/src/context/AuthContext";
+import { Redirect } from "expo-router";
 
 export default function Index() {
-  return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <Text>Edit app/index.tsx to edit this screen.</Text>
-    </View>
-  );
+  const { user } = useAuth();
+
+  if (!user) return <Redirect href="/(auth)/login" />;
+  return <Redirect href="/(app)/notes" />;
 }
